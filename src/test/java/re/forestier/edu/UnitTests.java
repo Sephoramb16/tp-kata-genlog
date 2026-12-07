@@ -229,33 +229,4 @@ void testAfficherJouer(){
 
 }
 }
-   /* @Test
-    void testRetrieveLevel(){
-        player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 100, new ArrayList<>());
-        p.level(2);
-        getXp()<p.levels.get;
-        assertThat(p.retrieveLevel(), is(1));
-
-        p.level=3;
-        assertThat(p.retrieveLevel(), is(2));
-        p.level=4;
-        assertThat(p.retrieveLevel(), is(3));
-        p.level=5;
-        assertThat(p.retrieveLevel(), is(4));
-       
-
-
-
-
-
-
-    }
-
-   @Test 
-   void
-   
-
-
-   */
-
-
+ 
