@@ -5,6 +5,12 @@ import java.util.Random;
 
 public class UpdatePlayer {
 
+    private static final String ADVENTURER = "ADVENTURER";
+    private static final String ARCHER = "ARCHER";
+    private static final String DWARF = "DWARF";
+    private static final String GOBLIN = "GOBLIN";
+    private static final String HOLY_ELIXIR = "Holy Elixir";
+    private static final String MAGIC_BOW = "Magic Bow";
     private  static  final String[] objectList = {"Lookout Ring : Prevents surprise attacks","Scroll of Stupidity : INT-2 when applied to an enemy", "Draupnir : Increases XP gained by 100%", "Magic Charm : Magic +10 for 5 rounds", "Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?", "Combat Edge : Well, that's an edge", "Holy Elixir : Recover your HP"
     };
 
@@ -155,25 +161,29 @@ public class UpdatePlayer {
         }
 
         if(player.currenthealthpoints < player.healthpoints/2) {
-            if(!player.getAvatarClass().equals("ADVENTURER")) {
-                if(player.getAvatarClass().equals("DWARF") && player.inventory.contains("Holy Elixir")) {
-                    player.currenthealthpoints+=1;
+            switch (player.getAvatarClass()) {
+                case DWARF:
+                    if(player.inventory.contains(HOLY_ELIXIR)) {
+                        player.currenthealthpoints+=1;
                     }
+                    break;
                     
-                    
-
-                if(player.getAvatarClass().equals("ARCHER")) {
+                case ARCHER :    
                     player.currenthealthpoints+=1;
-                    if(player.inventory.contains("Magic Bow")) {
+                    if(player.inventory.contains(MAGIC_BOW)) {
                         player.currenthealthpoints+=player.currenthealthpoints/8-1;
                     }
-                }
-            } 
-            else {
-                player.currenthealthpoints+=2;
-                if(player.retrieveLevel() < 3) {
-                    player.currenthealthpoints-=1;
-                }
+                    break;
+             
+                case ADVENTURER :
+                    player.currenthealthpoints+=2;
+                    if(player.retrieveLevel() < 3) {
+                        player.currenthealthpoints-=1;
+                    }  
+                    break;
+                    
+                case GOBLIN :
+                    player.currenthealthpoints+=1;
             }
         } 
         else{
