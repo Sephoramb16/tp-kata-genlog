@@ -69,31 +69,58 @@ public class UpdatePlayer {
         abilitiesPerTypeAndLevel.put("ARCHER", archerMap);
 
 
-        HashMap<Integer, HashMap<String, Integer>> dwarf = new HashMap<>();
+        HashMap<Integer, HashMap<String, Integer>> dwarfMap = new HashMap<>();
         HashMap<String, Integer> dwarfLevel1 = new HashMap<>();
         dwarfLevel1.put("ALC", 4);
         dwarfLevel1.put("INT", 1);
         dwarfLevel1.put("ATK", 3);
-        dwarf.put(1, dwarfLevel1);
+        dwarfMap.put(1, dwarfLevel1);
 
         HashMap<String, Integer> dwarfLevel2 = new HashMap<>();
         dwarfLevel2.put("DEF", 1);
         dwarfLevel2.put("ALC", 5);
-        dwarf.put(2, dwarfLevel2);
+        dwarfMap.put(2, dwarfLevel2);
 
         HashMap<String, Integer> dwarfLevel3 = new HashMap<>();
         dwarfLevel3.put("ATK", 4);
-        dwarf.put(3, dwarfLevel3);
+        dwarfMap.put(3, dwarfLevel3);
 
         HashMap<String, Integer> dwarfLevel4 = new HashMap<>();
         dwarfLevel4.put("DEF", 2);
-        dwarf.put(4, dwarfLevel4);
+        dwarfMap.put(4, dwarfLevel4);
 
         HashMap<String, Integer> dwarfLevel5 = new HashMap<>();
         dwarfLevel5.put("CHA", 1);
-        dwarf.put(5, dwarfLevel5);
+        dwarfMap.put(5, dwarfLevel5);
 
-        abilitiesPerTypeAndLevel.put("DWARF", dwarf);
+        abilitiesPerTypeAndLevel.put("DWARF", dwarfMap);
+
+        HashMap<Integer, HashMap<String, Integer>> goblinMap = new HashMap<>();
+        HashMap<String, Integer> goblinLevel1 = new HashMap<>();
+        goblinLevel1.put("INT", 2);
+        goblinLevel1.put("ATK", 2);
+        goblinLevel1.put("ALC", 1);
+        goblinMap.put(1, goblinLevel1);
+
+        HashMap<String, Integer> goblinLevel2 = new HashMap<>();
+        goblinLevel2.put("ATK", 3);
+        goblinLevel2.put("ALC", 4);
+        goblinMap.put(2, goblinLevel2);
+
+        HashMap<String, Integer> goblinLevel3 = new HashMap<>();
+        goblinLevel3.put("VIS", 1);
+        goblinMap.put(3, goblinLevel3);
+
+        HashMap<String, Integer> goblinLevel4 = new HashMap<>();
+        goblinLevel4.put("DEF", 1);
+        goblinMap.put(4, goblinLevel4);
+
+        HashMap<String, Integer> goblinLevel5 = new HashMap<>();
+        goblinLevel5.put("DEF", 2);
+        goblinLevel5.put("ATK", 4);
+        goblinMap.put(5, goblinLevel5);
+
+        abilitiesPerTypeAndLevel.put("GOBLIN", goblinMap);
 
         return abilitiesPerTypeAndLevel;
     }
@@ -129,11 +156,10 @@ public class UpdatePlayer {
 
         if(player.currenthealthpoints < player.healthpoints/2) {
             if(!player.getAvatarClass().equals("ADVENTURER")) {
-                if(player.getAvatarClass().equals("DWARF")) {
-                    if(player.inventory.contains("Holy Elixir")) {
-                        player.currenthealthpoints+=1;
+                if(player.getAvatarClass().equals("DWARF") && player.inventory.contains("Holy Elixir")) {
+                    player.currenthealthpoints+=1;
                     }
-                    player.currenthealthpoints+=1;} 
+                    
                     
 
                 if(player.getAvatarClass().equals("ARCHER")) {
@@ -142,7 +168,8 @@ public class UpdatePlayer {
                         player.currenthealthpoints+=player.currenthealthpoints/8-1;
                     }
                 }
-            } else {
+            } 
+            else {
                 player.currenthealthpoints+=2;
                 if(player.retrieveLevel() < 3) {
                     player.currenthealthpoints-=1;
