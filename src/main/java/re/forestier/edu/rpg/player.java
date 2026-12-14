@@ -19,9 +19,15 @@ public class player {
 
 
     public HashMap<String, Integer> abilities;
-    public ArrayList<String> inventory;
-    public player(String playerName, String avatar_name, String avatarClass, int money, ArrayList<String> inventory) {
-        if (!avatarClass.equals("ARCHER") && !avatarClass.equals("ADVENTURER") && !avatarClass.equals("DWARF") ) {
+    public ArrayList<Item> inventory;
+    public int maxWeight;
+    public player(String playerName, String avatar_name, String avatarClass, int money, ArrayList<Item> inventory) {
+        this(playerName, avatar_name, avatarClass, money, 20, inventory);
+    }
+
+    // Nouveau constructeur avec poids maximal personnalisable
+    public player(String playerName, String avatar_name, String avatarClass, int money, int maxWeight, ArrayList<Item> inventory) {
+        if (!avatarClass.equals("ARCHER") && !avatarClass.equals("ADVENTURER") && !avatarClass.equals("DWARF") && !avatarClass.equals("GOBLIN")) {
             return;
         }
 
@@ -29,6 +35,7 @@ public class player {
         Avatar_name = avatar_name;
         AvatarClass = avatarClass;
         this.money = Integer.valueOf(money);
+        this.maxWeight = maxWeight;
         this.inventory = inventory;
         this.abilities = UpdatePlayer.abilitiesPerTypeAndLevel().get(AvatarClass).get(1);
     }
@@ -55,23 +62,55 @@ public class player {
         levels.put(3,27); // 2*10 + ((3*10)/4)
         levels.put(4,57); // 3*10 + ((4*27)/4)
         levels.put(5,111); // 4*10 + ((5*57)/4)
-        //TODO : ajouter les prochains niveaux
-
+        levels.put(6, 216); // 5*10 + ((6*111)/4)
+        levels.put(7, 438); // 6*10 + ((7*216)/4)
+        
         if (xp < levels.get(2)) {
             return 1;
         }
-        else if (xp < levels.get(3)) {return 2;
+        if (xp < levels.get(3)) {
+            return 2;
         }
         if (xp < levels.get(4)) {
             return 3;
         }
-        if (xp < levels.get(5)) return 4;
-        return 5;
+        if (xp < levels.get(5)) {
+            return 4;
+        }
+        if (xp < levels.get(6)) {
+            return 5;
+        }
+        if (xp < levels.get(7)) {
+            return 6;
+        }
+        return 7;
     }
 
     public int getXp() {
         return this.xp;
     }
+    public int getCurrentWeight() {
+        int total = 0;
+        for (Item item : inventory) {
+            total += item.getWeight();
+        }
+        return total;
+    }
 
+    public boolean addItem(Item item) {
+        if (getCurrentWeight() + item.getWeight() > maxWeight) {
+            return false;
+        }
+        inventory.add(item);
+        return true;
+    }
+
+    public boolean sell(Item item) {
+        if (inventory.remove(item)) {
+            addMoney(item.getValue());
+            return true;
+        }
+        return false;
+    }
   
 }

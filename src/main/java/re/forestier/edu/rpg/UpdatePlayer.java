@@ -11,8 +11,15 @@ public class UpdatePlayer {
     private static final String GOBLIN = "GOBLIN";
     private static final String HOLY_ELIXIR = "Holy Elixir";
     private static final String MAGIC_BOW = "Magic Bow";
-    private  static  final String[] objectList = {"Lookout Ring : Prevents surprise attacks","Scroll of Stupidity : INT-2 when applied to an enemy", "Draupnir : Increases XP gained by 100%", "Magic Charm : Magic +10 for 5 rounds", "Rune Staff of Curse : May burn your ennemies... Or yourself. Who knows?", "Combat Edge : Well, that's an edge", "Holy Elixir : Recover your HP"
-    };
+    private static final Item[] objectList = {
+    new Item("Lookout Ring", "Prevents surprise attacks", 1, 10),
+    new Item("Scroll of Stupidity", "INT-2 when applied to an enemy", 1, 5),
+    new Item("Draupnir", "Increases XP gained by 100%", 2, 50),
+    new Item("Magic Charm", "Magic +10 for 5 rounds", 1, 20),
+    new Item("Rune Staff of Curse", "May burn your ennemies... Or yourself. Who knows?", 4, 30),
+    new Item("Combat Edge", "Well, that's an edge", 3, 15),
+    new Item("Holy Elixir", "Recover your HP", 1, 25)
+};
 
     public static HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilitiesPerTypeAndLevel() {
         HashMap<String, HashMap<Integer, HashMap<String, Integer>>> abilitiesPerTypeAndLevel = new HashMap<>();
@@ -152,7 +159,9 @@ public class UpdatePlayer {
         }
         return false;
     }
-
+    private static boolean hasItem(player player, String itemName) {
+        return player.inventory.stream().anyMatch(item -> item.getName().equals(itemName));
+    }
     // majFinDeTour met à jour les points de vie
     public static void majFinDeTour(player player) {
         if(player.currenthealthpoints == 0) {
@@ -163,14 +172,14 @@ public class UpdatePlayer {
         if(player.currenthealthpoints < player.healthpoints/2) {
             switch (player.getAvatarClass()) {
                 case DWARF:
-                    if(player.inventory.contains(HOLY_ELIXIR)) {
+                    if(hasItem(player, HOLY_ELIXIR)) {
                         player.currenthealthpoints+=1;
                     }
                     break;
                     
                 case ARCHER :    
                     player.currenthealthpoints+=1;
-                    if(player.inventory.contains(MAGIC_BOW)) {
+                    if(hasItem(player, MAGIC_BOW)) {
                         player.currenthealthpoints+=player.currenthealthpoints/8-1;
                     }
                     break;

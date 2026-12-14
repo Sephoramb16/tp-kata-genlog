@@ -5,6 +5,8 @@ import org.junit.jupiter.api.*;
 import re.forestier.edu.rpg.Affichage;
 import re.forestier.edu.rpg.UpdatePlayer;
 import re.forestier.edu.rpg.player;
+import re.forestier.edu.rpg.Item;
+
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -153,21 +155,22 @@ void testRessucite(){
     player p7 = new player("Player7", "Cas7", "DWARF", 0, new ArrayList<>());
     player p8 = new player("Player8", "Cas8", "ADVENTURER", 0, new ArrayList<>());
     player p9 = new player("Player9", "Cas9", "ADVENTURER", 0, new ArrayList<>());
+    
     p1.healthpoints = 100;
     p1.currenthealthpoints = 1;
-    p1.inventory.add("Holy Elixir");
-
+    p1.addItem(new Item("Holy Elixir", "Recover your HP", 1, 25));
+    
     p2.healthpoints = 100;
     p2.currenthealthpoints = 1;
-    p2.inventory.add("Holy Elixir");
+    p2.addItem(new Item("Holy Elixir", "Recover your HP", 1, 25));
 
     p3.healthpoints = 100;
     p3.currenthealthpoints = 1;
 
     p4.healthpoints = 100;
     p4.currenthealthpoints = 16;
-    p4.inventory.add("Magic Bow");
-
+    p4.addItem(new Item("Magic Bow", "Increases archery power", 2, 40));
+    
     p5.healthpoints = 10;
     p5.currenthealthpoints = 10;
 
@@ -221,7 +224,8 @@ void testAffichage(){
 @Test 
 void testAfficherJouer(){
     player p = new player("Florian", "Grognak le barbare", "ADVENTURER", 0, new ArrayList<>());
-    p.inventory.add("Holy Elixir");
+    p.addItem(new Item("Holy Elixir", "Recover your HP", 1, 25));
+
 
     String res = Affichage.afficherJoueur(p);
     assertThat(res,containsString("Florian"));

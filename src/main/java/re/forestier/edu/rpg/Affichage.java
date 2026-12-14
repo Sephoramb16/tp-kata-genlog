@@ -16,4 +16,20 @@ public class Affichage {
 
         return finalString[0];
     }
+
+
+    public static String afficherJoueurMarkdown(player player) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ").append(player.Avatar_name).append(" played by ").append(player.playerName).append("\n\n");
+        sb.append("## Niveau : ").append(player.retrieveLevel()).append(" (XP: ").append(player.getXp()).append(")\n\n");
+        sb.append("## Capacités :\n");
+        player.abilities.forEach((name, level) -> {
+            sb.append("* **").append(name).append("** : ").append(level).append("\n");
+        });
+        sb.append("\n## Inventaire :\n");
+        player.inventory.forEach(item -> {
+            sb.append("* ").append(item).append("\n");
+        });
+        return sb.toString();
+    }
 }
